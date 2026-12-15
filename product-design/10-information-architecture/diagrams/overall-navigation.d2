@@ -1,0 +1,35 @@
+# Logical organization only; no tab count, screen layout, permission grants or URL tree.
+direction: down
+platform: "One coherent Vratarthi experience\nPublic access where applicable" {class: core}
+core: "Core destinations" {
+  grid-columns: 2
+  home: "Home / Discover\nPublic and personal continuity" {class: platform}
+  development: "Personal Development\nJourneys and assessment" {class: growth}
+  knowledge: "Knowledge\nLibrary and catalogs" {class: platform}
+  conversations: "Conversations\nPrivate communication" {class: platform}
+}
+personal: "Additional personal destinations" {
+  grid-columns: 2
+  profile: "Profile" {class: platform}
+  authored: "Own contributions" {class: platform}
+  saved: "Saved items" {class: platform}
+  connections: "Connections" {class: platform}
+}
+responsibilities: "Additional responsibilities when authorized" {
+  grid-columns: 2
+  guidance: "Guidance" {class: process}
+  curation: "Curation" {class: process}
+  moderation: "Moderation" {class: process}
+  admin: "Administration" {class: process}
+}
+supporting: "Common supporting access" {
+  grid-columns: 2
+  search: "Search" {class: platform}
+  notifications: "Notifications" {class: platform}
+  account: "Settings and account" {class: platform}
+  help: "Help and policy information" {class: platform}
+}
+platform -> core {class: progression}
+platform -> personal {class: support}
+platform -> responsibilities {class: support}
+platform -> supporting {class: support}

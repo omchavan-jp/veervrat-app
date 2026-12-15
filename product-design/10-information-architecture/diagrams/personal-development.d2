@@ -1,0 +1,21 @@
+# Selected contextual access paths; no fixed screens or lifecycle state machine.
+direction: down
+development: "Personal Development" {class: core}
+journeys: "Journeys\nCurrent, past and archived retrieval" {class: growth}
+assessment: "स्वमूल्यांकन\nNew and previous assessments" {class: process}
+guidance: "Guidance received\nPrimary relationship and invitations" {class: process}
+journey: "Individual Journey\nDevelopmental intention, state and context" {
+  class: growth
+  undertaking: "Personal undertakings\nअनुभव / संकल्प / आव्हान" {class: process}
+  history: "Coherent history\nEntries, revisions, feedback and outcomes" {class: platform}
+  context: "Guidance, sharing and lifecycle" {class: platform}
+}
+knowledge: "Shared knowledge and catalogs\nIndependent access, not duplicated" {class: platform}
+development -> journeys {class: progression}
+development -> assessment {class: progression}
+development -> guidance {class: support}
+journeys -> journey {class: progression}
+assessment -> journey: "conscious choice / existing Journey" {class: support}
+journey -> assessment: "authorized historical context" {class: support}
+development -> knowledge: "explore" {class: support}
+journey -> knowledge: "relevant material and practice choices" {class: support}
