@@ -1,11 +1,11 @@
 ---
-title: PH-010 reconciliation and review handoff
-description: Coverage, primary validation, bounded open questions and independent review requirements.
+title: PH-010 reconciliation and closure
+description: Confirmed information architecture, accepted review and deployment evidence, qualified documentation UAT and PH-011 readiness.
 ---
 
 # PH-010 reconciliation and review handoff
 
-> **Map:** User-approved logical architecture is prepared for independent read-only review. PH-010 remains current until reviewed, merged, deployed, documentation UAT accepted and separately closed. No application implementation or PH-011 conceptual design begins here.
+> **Map:** PH-010 COMPLETE, effective on approved merge of this separate closure PR. The user-confirmed information architecture was independently reviewed, corrected, merged in PR #426 and deployed. Accepted evidence, including qualified user-reported documentation availability, is recorded below. PH-011 becomes current for readiness intake only; no application implementation or PH-011 conceptual design begins here.
 
 ## Decision and phase coverage
 
@@ -64,3 +64,52 @@ The three incoming topics remain **open**, with recorded moves from PH-010 to PH
 Primary review was read-only against canonical PH-001–009 records and open-topic registry at base commit 873bd004f4189eb4a40bc3873559b20c8dc3019e, with user-approved refinements. The diagrams are editable semantic projections. Independent reviewer must inspect the exact draft head and repository-wide consistency, including scope/authority, DT history, links/registry, D2 source and rendered documentation. The independent read-only review on 2026-12-15 inspected PR #426 head 6f6d2a6cf41be7b0c9e45530c9ec0d7ac1b9b7d0 and affirmed the four-destination model. It identified one blocker, one high, four medium and three low findings. The user accepted all nine and explicitly approved the narrowed observation/report distinction in PD-049. The correction pass addresses the heading/backlinks (B1), moderation evidence origin and authority (H1), bidirectional assessment access (M1), limited versus full-account restrictions (M2), declined-request reopening and conduct reporting (M3), Admin action-or-approval versus eligible permanent deletion (M4), compact diagram and guidance-provided label (L1), counterpart Vratarthi identity grouping (L2), and current roadmap navigation (L3; PD-021 was already present in the PD-046 basis and is retained).
 
 At the reviewed head, CI canonical validation failed on the two heading links; the documentation build was skipped. The reviewer reported integration/E2E success and local D2 rendering of all 18 diagrams, with the wide navigation diagram requiring improvement. Local dependency limitations prevented a full independent build. These are historical review results, not evidence for the corrected head. Focused independent re-review of the corrections, required CI, full Fumadocs build, anchor and themed-diagram verification remain pending. No deployment, browser UAT, merge or closure approval is claimed. Post-merge deployment and qualified documentation UAT precede formal closure and PH-011 readiness.
+
+## PH-010 formal closure and PH-011 readiness
+
+### Accepted review, merge and deployment evidence
+
+- Independent Codex review at `6f6d2a6cf41be7b0c9e45530c9ec0d7ac1b9b7d0` found B1, H1, M1–M4, L1–L3. The owner accepted all findings and explicitly approved the narrower moderation evidence boundary. Focused re-review of `d9cf6ceabb8dd3e86f11f3cb88eb07814e5d4598` confirmed all eight nonvisual findings resolved; the remaining mobile navigation readability and detached moderation label issues were corrected by Codex at `bd5c3bfaa227ce9618f94c5bc09e1c5e1d105d11`. Only those two D2 files changed in the final correction. Codex reported light/dark SVG inspection at desktop and mobile widths and passing local checks; this is reported visual evidence, not an independent authenticated browser rerun.
+- Final head had all seven required checks successful; [CI](https://github.com/omchavan-jp/veervrat-app/actions/runs/49623392889) completed canonical validation and Fumadocs build. [Owner merge approval and review record](https://github.com/omchavan-jp/veervrat-app/pull/426#issuecomment-7746770804) records the maintainer-authored review exception without waiver of mandatory checks. [PR #426](https://github.com/omchavan-jp/veervrat-app/pull/426) was squash merged at `05306731cf66d4cd85c77ad7489059a00e68e95c`, with independently verified identical final-head and merged tree `1b6784c8bf09e769f81210b58b59a699c4b1fa67`.
+- Post-merge [CI](https://github.com/omchavan-jp/veervrat-app/actions/runs/49624813856), [Integration](https://github.com/omchavan-jp/veervrat-app/actions/runs/49624813817), [E2E](https://github.com/omchavan-jp/veervrat-app/actions/runs/49624813775), [Push on main](https://github.com/omchavan-jp/veervrat-app/actions/runs/49624814109) and [CD](https://github.com/omchavan-jp/veervrat-app/actions/runs/49624813850) completed successfully for the merge SHA. CD documentation-only build-docs-web and deploy-uat succeeded, including the authenticated digest-pinned UAT receipt emission step; the actual receipt contents and deployed image digest were not independently extracted. Automated verify-uat and accept-uat jobs were skipped, not passed. Production release was skipped and not authorized.
+- On 2026-12-16 the owner confirmed the [deployed PH-010 index](https://uat.veervrat.jnanaprabodhini.org/product-docs/10-information-architecture/) exists and requested closure and merge. Accept this as qualified owner-reported documentation index availability UAT. This is not an assertion that every page/link, both themes, expanded viewer, search or authenticated browser interaction was independently exercised. Exact rendered backlink verification remains unobserved in the deployed site; earlier canonical validation and the reported focused heading/URL transform probe support the corrected anchors. No claim of implementation UAT, automated release acceptance, raw HTTP response, production deployment or exhaustive UI testing.
+- Owner explicitly authorized handling this administrative closure and merge without another external review handoff. This narrow closure-only pass is maintainer self-review under the existing Git governance exception, with source scope checked and mandatory merge checks still required. It does not claim independent closure review or establish a standing exception for later phases. No product decisions, registries, D2 sources or application code change.
+
+### Exit reconciliation
+
+The seven confirmed decisions and scenario coverage above are unchanged. All incoming DT-021/027/030 remain open with preserved history and PH-011 ownership; DT-032/033 are bounded new residual questions. No open topic targets PH-010. The four core destinations, authorized contextual pathways, minimal saved references, case-scoped moderation and public policy-information access remain the approved design. No additional design decision is made by closure. Prior review evidence, accepted limitations and deferred ownership remain intact.
+
+### Closure checklist
+
+- [x] Confirmed PH-010 conceptual decisions reconciled with PH-001–009.
+- [x] All incoming deferred topics accounted for and downstream owners preserved.
+- [x] Independent conceptual review, focused re-review and final bounded visual corrections accepted.
+- [x] Explicit owner approval and squash merge of PR #426, identical approved/merged tree.
+- [x] Post-merge required workflows and documentation UAT deployment succeeded; automated acceptance skips distinguished.
+- [x] Owner-reported deployed index availability accepted as qualified documentation UAT and explicit administrative closure/merge authorization received.
+- [ ] Verify closure-only PR diff and mandatory checks, then merge with exact-head protection under the owner authorization.
+- [ ] Verify post-closure deployment/documentation before PH-011 conceptual design.
+
+## PH-011 readiness intake
+
+PH-011 becomes current for readiness intake only on approved closure merge. Reconfirm the live deferred register before detailed discussion. All 13 primary open topics remain actionable:
+
+| Topic | Intake boundary |
+| --- | --- |
+| DT-005 | Authentication/account linking and preservation of intended context through login or registration; no automatic guidance acceptance. |
+| DT-008 | Notification and reminder event, delivery, preference and action mechanics; preserve agency and contextual ownership. |
+| DT-009 | Automatic guidance invitation expiry and timing, if any. |
+| DT-011 | Guidance invitations, replacement, mode switching and interaction edge cases; preserve explicit acceptance and relationship semantics. |
+| DT-014 | Minimal Profile fields, visibility, editing and presentation within established privacy. |
+| DT-021 | Practice participation, lifecycle, history retrieval, archive/recovery, assessment links, continuity and entry/reflection flows. |
+| DT-022 | Observed inactivity thresholds and detailed pause interactions; no compulsory recording. |
+| DT-023 | Conclusion perspective timing, response access and interactions; no guide veto or automatic completion. |
+| DT-026 | Assessment recommendation count, ties and presentation under the approved frequency priority; any eligible assessed expression selectable. |
+| DT-027 | Knowledge, search, authoring, reference, catalog stewardship, change/retirement and featured-author-edit awareness flows. |
+| DT-030 | Publication/discussion, following, messaging, safety, restrictions, moderator-initiated cases, evidence, conflict handling and appeal flows. |
+| DT-032 | Saved-item interaction, lifecycle and permission-aware unavailable-target behavior; no copy or additional access. |
+| DT-033 | Applicable policy acceptance, consent, changes, withdrawal and privacy interactions, conditional on qualified legal review. |
+
+PH-012 retains DT-019 and final naming/terminology; PH-016 retains DT-020 and DT-031, with the approved post-PH-015 engineering-process planning handoff. Legal questions may be raised earlier where material, but legal text or compliance is not settled by intake. No new topic, implementation decision, detailed flow, screen layout or engineering architecture is selected here. Preserve earlier resolved policy and cross-phase dependencies; consult the live register for complete notes and move histories.
+
+**Transition gate:** Owner-authorized merge of this separate closure PR after mandatory checks, then verification of closure deployment/documentation. Only then begin PH-011 conceptual discussion at its own boundary.
