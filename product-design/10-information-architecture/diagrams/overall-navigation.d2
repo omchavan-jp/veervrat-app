@@ -1,35 +1,44 @@
 # Logical grouping only; no screen arrangement, tab count, permission grant or URL tree.
-# A stacked grid is used for page-width readability, not a navigation layout proposal.
+# Stack the four groups so their labels stay legible at mobile article width.
+classes: {
+  navigation-card: {width: 156; height: 48; style.font-size: 17}
+}
 grid-columns: 1
-platform: "One coherent Vratarthi experience\nPublic access where applicable" {class: core}
-areas: "" {
+grid-gap: 15
+platform: "One coherent Vratarthi experience\nPublic access where applicable" {class: core; width: 336; height: 61; style.font-size: 17}
+core: "Core destinations" {
   grid-columns: 2
-  core: "Core destinations" {
-    grid-columns: 1
-    home: "Home / Discover" {class: platform}
-    development: "Personal Development" {class: growth}
-    knowledge: "Knowledge" {class: platform}
-    conversations: "Conversations" {class: platform}
-  }
-  personal: "Additional personal destinations" {
-    grid-columns: 1
-    profile: "Profile" {class: platform}
-    authored: "Own contributions" {class: platform}
-    saved: "Saved items" {class: platform}
-    connections: "Connections" {class: platform}
-  }
-  responsibilities: "Additional authorized responsibilities" {
-    grid-columns: 1
-    guidance: "Guidance provided" {class: process}
-    curation: "Curation" {class: process}
-    moderation: "Moderation" {class: process}
-    admin: "Administration" {class: process}
-  }
-  supporting: "Common supporting access" {
-    grid-columns: 1
-    search: "Search" {class: platform}
-    notifications: "Notifications" {class: platform}
-    account: "Settings and account" {class: platform}
-    help: "Help and policy information" {class: platform}
-  }
+  grid-gap: 8
+  style.font-size: 16
+  home: "Home / Discover" {class: [platform; navigation-card]}
+  development: "Personal\nDevelopment" {class: [growth; navigation-card]}
+  knowledge: "Knowledge" {class: [platform; navigation-card]}
+  conversations: "Conversations" {class: [platform; navigation-card]}
+}
+personal: "Additional personal destinations" {
+  grid-columns: 2
+  grid-gap: 8
+  style.font-size: 16
+  profile: "Profile" {class: [platform; navigation-card]}
+  authored: "Own contributions" {class: [platform; navigation-card]}
+  saved: "Saved items" {class: [platform; navigation-card]}
+  connections: "Connections" {class: [platform; navigation-card]}
+}
+responsibilities: "Additional authorized responsibilities" {
+  grid-columns: 2
+  grid-gap: 8
+  style.font-size: 16
+  guidance: "Guidance provided" {class: [process; navigation-card]}
+  curation: "Curation" {class: [process; navigation-card]}
+  moderation: "Moderation" {class: [process; navigation-card]}
+  admin: "Administration" {class: [process; navigation-card]}
+}
+supporting: "Common supporting access" {
+  grid-columns: 2
+  grid-gap: 8
+  style.font-size: 16
+  search: "Search" {class: [platform; navigation-card]}
+  notifications: "Notifications" {class: [platform; navigation-card]}
+  account: "Settings and\naccount" {class: [platform; navigation-card]}
+  help: "Help and policy\ninformation" {class: [platform; navigation-card]}
 }
