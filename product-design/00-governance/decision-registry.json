@@ -310,6 +310,55 @@
       "status": "confirmed",
       "canonical_home": "../09-experience-architecture/attention-and-reminders.mdx",
       "summary": "Relevant contextual/cross-context awareness, discovery distinct from notifications, optional low-friction user-selected reminders and no inactivity-pressure re-engagement."
+    },
+    {
+      "id": "PD-044",
+      "title": "Coherent navigation and purposeful entry",
+      "status": "confirmed",
+      "canonical_home": "../10-information-architecture/navigation-and-entry.mdx",
+      "summary": "Four logical core destinations; combined public Home/Discover, personal continuity, multiple authorized access paths and no compulsory role switch."
+    },
+    {
+      "id": "PD-045",
+      "title": "Intention-centric personal development",
+      "status": "confirmed",
+      "canonical_home": "../10-information-architecture/personal-development.mdx",
+      "summary": "Independent assessments and guidance received alongside Journeys; current practice, contextual history retrieval, archive and successive-Journey continuity."
+    },
+    {
+      "id": "PD-046",
+      "title": "Shared knowledge and community organization",
+      "status": "confirmed",
+      "canonical_home": "../10-information-architecture/knowledge-and-community.mdx",
+      "summary": "Independent library/catalog exploration and search, distinct Discover/Following, contextual community, authorship, Profiles, connections and communication."
+    },
+    {
+      "id": "PD-047",
+      "title": "Minimal private saved items",
+      "status": "confirmed",
+      "canonical_home": "../10-information-architecture/knowledge-and-community.mdx",
+      "summary": "Private save/unsave and retrieval of approved reference targets; no copies, collections or additional access."
+    },
+    {
+      "id": "PD-048",
+      "title": "Guidance and stewardship access",
+      "status": "confirmed",
+      "canonical_home": "../10-information-architecture/responsibilities.mdx",
+      "summary": "Person-centric guidance and permission-specific curation, moderation and Admin workspaces with contextual actions."
+    },
+    {
+      "id": "PD-049",
+      "title": "Moderator-initiated case entry",
+      "status": "confirmed",
+      "canonical_home": "../10-information-architecture/responsibilities.mdx",
+      "summary": "Legitimate observation of accessible community material may initiate a case; existing case scope, authority, audit and appeals remain."
+    },
+    {
+      "id": "PD-050",
+      "title": "Contextual support and predictable common access",
+      "status": "confirmed",
+      "canonical_home": "../10-information-architecture/supporting-experiences.mdx",
+      "summary": "Contextual requests, reminders, safety, recovery and help; common notifications/settings and accessible legal information."
     }
   ]
 }

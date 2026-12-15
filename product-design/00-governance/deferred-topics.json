@@ -236,15 +236,22 @@
       "title": "Practice experience, navigation, and detailed participation flows",
       "status": "open",
       "reason": "PH-004 establishes conceptual practice semantics without fixing indicators, controls, navigation, screens, or detailed flows.",
-      "target_phase": "PH-010",
-      "depends_on": ["PD-016", "PD-017", "PD-018", "PD-041"],
+      "target_phase": "PH-011",
+      "depends_on": ["PD-016", "PD-017", "PD-018", "PD-041", "PD-045"],
       "reconcile_in": ["PH-010", "PH-011"],
-      "moves": [{
-        "from_phase": "PH-009",
-        "to_phase": "PH-010",
-        "reason": "PH-009 confirmed PD-041's coherent Journey/history experience; PH-010 owns its organization and PH-011 its detailed interactions."
-      }],
-      "notes": "Include existing-Journey indicators, conscious discovery-context association, planning/revision/replacement/withdrawal/reiteration/refinement interactions, pause/resume and conclusion controls, and logical prerequisite presentation. PH-011 must address detailed independent cancellation/withdrawal of never-started undertakings; the parent-Journey-conclusion account exception does not apply to those independent cases. Do not reopen settled semantics or impose a rigid self-review/feedback sequence. PH-007 PD-031–PD-035 adds coherent chronology, entries/replies, author edit timing, references/supporting-media needs, prose-first final self-review and retrospective/successive-Journey continuity; historical assessment/discovery association and meaningful-version-change awareness. PH-010 owns organization/navigation, PH-011 detailed flows/edge cases including accidental closure. No automatic copy/new Journey/guide restart, general reopen, independent journal or mandatory recording is inferred. History-sharing controls/disclosure-awareness coordinate DT-029/030. PH-009 canonicalization: PH-009 coherent individual-Journey history and return confirmed under PD-041. PH-010/011 own organization, lifecycle, recovery and reflection flows; cross-Journey synthesis is an uncommitted strong future candidate. PH-009 outcome: see ../09-experience-architecture/personal-experience.mdx. Unresolved scope is moved with history to PH-010."
+      "moves": [
+        {
+          "from_phase": "PH-009",
+          "to_phase": "PH-010",
+          "reason": "PH-009 confirmed PD-041's coherent Journey/history experience; PH-010 owns its organization and PH-011 its detailed interactions."
+        },
+        {
+          "from_phase": "PH-010",
+          "to_phase": "PH-011",
+          "reason": "PH-010 confirms organization of personal development, individual Journeys, assessments, history and guidance; detailed interaction work remains PH-011."
+        }
+      ],
+      "notes": "Include existing-Journey indicators, conscious discovery-context association, planning/revision/replacement/withdrawal/reiteration/refinement interactions, pause/resume and conclusion controls, and logical prerequisite presentation. PH-011 must address detailed independent cancellation/withdrawal of never-started undertakings; the parent-Journey-conclusion account exception does not apply to those independent cases. Do not reopen settled semantics or impose a rigid self-review/feedback sequence. PH-007 PD-031–PD-035 adds coherent chronology, entries/replies, author edit timing, references/supporting-media needs, prose-first final self-review and retrospective/successive-Journey continuity; historical assessment/discovery association and meaningful-version-change awareness. PH-010 owns organization/navigation, PH-011 detailed flows/edge cases including accidental closure. No automatic copy/new Journey/guide restart, general reopen, independent journal or mandatory recording is inferred. History-sharing controls/disclosure-awareness coordinate DT-029/030. PH-009 canonicalization: PH-009 coherent individual-Journey history and return confirmed under PD-041. PH-010/011 own organization, lifecycle, recovery and reflection flows; cross-Journey synthesis is an uncommitted strong future candidate. PH-009 outcome: see ../09-experience-architecture/personal-experience.mdx. Unresolved scope is moved with history to PH-010. PH-010 canonicalization: Preserve contextual history retrieval, archived Journey access, Primary guidance received, successive-Journey continuity and authorized assessment/Journey links. See ../10-information-architecture/personal-development.mdx."
     },
     {
       "id": "DT-022",
@@ -307,16 +314,23 @@
       "title": "Knowledge discovery, authoring, and reference experiences",
       "status": "open",
       "reason": "PH-005 confirms knowledge and catalog concepts without deciding discovery, prominence, editor experience, detailed authoring journeys, or reference interactions.",
-      "target_phase": "PH-010",
-      "depends_on": ["PD-021", "PD-022", "PD-023", "PD-024", "PD-042"],
+      "target_phase": "PH-011",
+      "depends_on": ["PD-021", "PD-022", "PD-023", "PD-024", "PD-042", "PD-046", "PD-048"],
       "reconcile_in": ["PH-010", "PH-011", "PH-016"],
       "downstream_phases": ["PH-013", "PH-014", "PH-015"],
-      "moves": [{
-        "from_phase": "PH-009",
-        "to_phase": "PH-010",
-        "reason": "PH-009 confirmed PD-042's discovery and stewardship direction; PH-010 owns organization, followed by PH-011 authoring and maintenance workflows."
-      }],
-      "notes": "Design browsing/search/navigation, foundational/official/curated standing and prominence, Resource/Section discovery via types/tags/developmental links, relevant undertaking catalog selection, and optional विधान-description presentation in assessment/browsing/Journeys. PH-011 owns detailed create/edit/publish/withdraw, reference and unavailable-reference interactions. Markdown versus rich-text/block editor remains open for experience and PH-016 architecture (DT-020); components, motion/interactions and screens belong to PH-013–015. Evaluate genuine discovery needs without treating old pinning/recommendation examples as approved features or introducing Collections, submission workflows, mandatory Resource history, or an undertaking recommendation engine. Explicitly retain maintenance/authoring experiences and detailed change/retirement interactions for PD-013's गुण, उपगुण, उणीवा and गुणदर्शक विधान catalogs, coordinated with authority in DT-012, assessment/Journey/reference/history implications in DT-025 and data continuity in DT-020. This deferral does not impose Resource lifecycle or version-history semantics on developmental catalogs. PH-007 PD-035 requires comprehensive maintenance/change-awareness for all four developmental catalogs: identity versus semantic version, minor corrections, retirement/reclassification, dependent active statements and associated lacunae, valid parent relationships, impact before confirmation, validation/errors and historical relationship context. PH-010 owns destinations/authorized navigation; PH-011 dependency handling/invalid-relationship prevention and detailed flows; PH-012 terminology, PH-013–015 design. Awareness of current meaning applies when new practice starts from old assessments. Elaborate version-management/editorial approval systems are not approved by comprehensiveness; authority DT-012 and representation/continuity DT-020 remain separate. PH-009 canonicalization: PH-009 deliberate discovery, global curator-led selections, public authored discoverability and knowledge/catalog stewardship confirmed under PD-042. PH-010/011 and PH-013–016 own navigation, editorial, reference, semantic-change, validation and editor details. Curator awareness of later author edits to featured content remains an open experience question; no automatic alert or editorial ownership is implied. PH-009 outcome: see ../09-experience-architecture/discovery-and-community.mdx. Unresolved scope is moved with history to PH-010."
+      "moves": [
+        {
+          "from_phase": "PH-009",
+          "to_phase": "PH-010",
+          "reason": "PH-009 confirmed PD-042's discovery and stewardship direction; PH-010 owns organization, followed by PH-011 authoring and maintenance workflows."
+        },
+        {
+          "from_phase": "PH-010",
+          "to_phase": "PH-011",
+          "reason": "PH-010 confirms library, catalogs, search, discovery and authorized stewardship organization; detailed flows remain PH-011."
+        }
+      ],
+      "notes": "Design browsing/search/navigation, foundational/official/curated standing and prominence, Resource/Section discovery via types/tags/developmental links, relevant undertaking catalog selection, and optional विधान-description presentation in assessment/browsing/Journeys. PH-011 owns detailed create/edit/publish/withdraw, reference and unavailable-reference interactions. Markdown versus rich-text/block editor remains open for experience and PH-016 architecture (DT-020); components, motion/interactions and screens belong to PH-013–015. Evaluate genuine discovery needs without treating old pinning/recommendation examples as approved features or introducing Collections, submission workflows, mandatory Resource history, or an undertaking recommendation engine. Explicitly retain maintenance/authoring experiences and detailed change/retirement interactions for PD-013's गुण, उपगुण, उणीवा and गुणदर्शक विधान catalogs, coordinated with authority in DT-012, assessment/Journey/reference/history implications in DT-025 and data continuity in DT-020. This deferral does not impose Resource lifecycle or version-history semantics on developmental catalogs. PH-007 PD-035 requires comprehensive maintenance/change-awareness for all four developmental catalogs: identity versus semantic version, minor corrections, retirement/reclassification, dependent active statements and associated lacunae, valid parent relationships, impact before confirmation, validation/errors and historical relationship context. PH-010 owns destinations/authorized navigation; PH-011 dependency handling/invalid-relationship prevention and detailed flows; PH-012 terminology, PH-013–015 design. Awareness of current meaning applies when new practice starts from old assessments. Elaborate version-management/editorial approval systems are not approved by comprehensiveness; authority DT-012 and representation/continuity DT-020 remain separate. PH-009 canonicalization: PH-009 deliberate discovery, global curator-led selections, public authored discoverability and knowledge/catalog stewardship confirmed under PD-042. PH-010/011 and PH-013–016 own navigation, editorial, reference, semantic-change, validation and editor details. Curator awareness of later author edits to featured content remains an open experience question; no automatic alert or editorial ownership is implied. PH-009 outcome: see ../09-experience-architecture/discovery-and-community.mdx. Unresolved scope is moved with history to PH-010. PH-010 canonicalization: Preserve independent catalog browsing/contextual access, nested Section navigation, standing distinctions, all four catalog maintenance and later author-edit awareness; saved-item details DT-032. See ../10-information-architecture/knowledge-and-community.mdx and responsibilities.mdx."
     },
     {
       "id": "DT-028",
@@ -345,29 +359,52 @@
       "title": "Community experience, terminology, and detailed flows",
       "status": "open",
       "reason": "PH-006 confirms conceptual community capabilities while deferring discovery, authoring, management and detailed interaction/state rules.",
-      "target_phase": "PH-010",
-      "depends_on": ["PD-025", "PD-026", "PD-027", "PD-028", "PD-037", "PD-030", "PD-040", "PD-042"],
+      "target_phase": "PH-011",
+      "depends_on": ["PD-025", "PD-026", "PD-027", "PD-028", "PD-037", "PD-030", "PD-040", "PD-042", "PD-044", "PD-046", "PD-048", "PD-049", "PD-050"],
       "reconcile_in": ["PH-010", "PH-011", "PH-012"],
       "downstream_phases": ["PH-013", "PH-014", "PH-015", "PH-016"],
-      "moves": [{
-        "from_phase": "PH-009",
-        "to_phase": "PH-010",
-        "reason": "PH-009 confirmed PD-040 and PD-042's community direction; PH-010 owns organization, with detailed publication, communication and safety flows in PH-011."
-      }],
-      "notes": "Cover authored-content creation/discovery and nested discussion; Profile/follower/following/request-management views and timing; contextual private communication; category defaults and individual audiences; publication, optional working drafts, unpublish/republish/removal; reporting/blocking and detailed transitions. Reconcile re-request/expiry/duplicate/blocked-state interactions with DT-029 policy and notifications under DT-008, preserving no explicit follow-decline notification. Final authored-content/appreciation language belongs to PH-012; editor/component/interaction/screens to PH-013–015 and architecture to DT-020. Exact formats/media/attachments are not decided. Evaluate discovery needs without assuming a social feed, recommendation engine or every possible messaging feature. Reconcile PH-007 developmental-entry/reply purpose and one private conversation per pair with community experience, without automatically converting messages/content into practice history. Journey history-sharing experience coordinates DT-021 and policy DT-029; no entry-level audience controls or separate Journey chat. PH-009 canonicalization: PH-009 Discover/Following, voluntary participation, meaningful discussion, coherent responsibilities and safety confirmed under PD-040/042. PH-010/011/012 and PH-013–016 own navigation, publishing, messaging, requests, moderation and presentation. PH-009 outcome: see ../09-experience-architecture/discovery-and-community.mdx. Unresolved scope is moved with history to PH-010."
+      "moves": [
+        {
+          "from_phase": "PH-009",
+          "to_phase": "PH-010",
+          "reason": "PH-009 confirmed PD-040 and PD-042's community direction; PH-010 owns organization, with detailed publication, communication and safety flows in PH-011."
+        },
+        {
+          "from_phase": "PH-010",
+          "to_phase": "PH-011",
+          "reason": "PH-010 confirms community, communication, responsibility and supporting organization, including contextual moderation entry; detailed interactions remain PH-011."
+        }
+      ],
+      "notes": "Cover authored-content creation/discovery and nested discussion; Profile/follower/following/request-management views and timing; contextual private communication; category defaults and individual audiences; publication, optional working drafts, unpublish/republish/removal; reporting/blocking and detailed transitions. Reconcile re-request/expiry/duplicate/blocked-state interactions with DT-029 policy and notifications under DT-008, preserving no explicit follow-decline notification. Final authored-content/appreciation language belongs to PH-012; editor/component/interaction/screens to PH-013–015 and architecture to DT-020. Exact formats/media/attachments are not decided. Evaluate discovery needs without assuming a social feed, recommendation engine or every possible messaging feature. Reconcile PH-007 developmental-entry/reply purpose and one private conversation per pair with community experience, without automatically converting messages/content into practice history. Journey history-sharing experience coordinates DT-021 and policy DT-029; no entry-level audience controls or separate Journey chat. PH-009 canonicalization: PH-009 Discover/Following, voluntary participation, meaningful discussion, coherent responsibilities and safety confirmed under PD-040/042. PH-010/011/012 and PH-013–016 own navigation, publishing, messaging, requests, moderation and presentation. PH-009 outcome: see ../09-experience-architecture/discovery-and-community.mdx. Unresolved scope is moved with history to PH-010. PH-010 canonicalization: Preserve shared assessment discovery without report cards or private association leaks, one pair conversation, authoring and requests, case-scoped moderator-initiated action and appeals, contextual safety/recovery. See ../10-information-architecture/README.mdx."
     },
     {
       "id": "DT-031",
-      "title": "Qualified legal review of permissions, privacy and retention",
+      "title": "Qualified legal review of operating Veervrat",
       "status": "open",
       "reason": "Conceptual PH-008 policy requires qualified legal review before implementation and recheck before production. Review age assurance, declared DOB and under-18 data, author and guide identity disclosure, messaging and moderation, erasure and retention. No legal compliance finding is recorded.",
       "target_phase": "PH-016",
-      "depends_on": [
-        "PD-036",
-        "PD-037",
-        "PD-038",
-        "PD-039"
-      ]
+      "depends_on": ["PD-036", "PD-037", "PD-038", "PD-039", "PD-047", "PD-049", "PD-050"],
+      "notes": "PH-010 broadens review beyond permission/retention to applicable operating obligations, Privacy Policy, Terms of Service, Community Guidelines and other required policy documents, age assurance/data handling, communication, moderation, consent/rights, retention/erasure and applicable legal requirements. Qualified review before implementation and recheck before production; reconcile policy changes explicitly. PH-011 conditional policy-related flows DT-033; no final legal text or compliance determination."
+    },
+    {
+      "id": "DT-032",
+      "title": "Saved-item access, lifecycle and interaction details",
+      "status": "open",
+      "reason": "PD-047 approves minimal private saved references but leaves detailed interactions and unavailable-target handling for PH-011.",
+      "target_phase": "PH-011",
+      "depends_on": ["PD-047", "PD-036", "PD-038", "PD-039"],
+      "downstream_phases": ["PH-013", "PH-015", "PH-016"],
+      "notes": "Specify save/unsave/retrieval and safe unavailable/private/withdrawn/deleted/retired target behavior, account exit/recovery, reference semantics and relevant privacy boundaries. No copies, folders, public lists or access grants."
+    },
+    {
+      "id": "DT-033",
+      "title": "Applicable policy information and acceptance/privacy-related flows",
+      "status": "open",
+      "reason": "PD-050 establishes accessible legal information without deciding legal text, obligations or consent mechanisms.",
+      "target_phase": "PH-011",
+      "depends_on": ["PD-050", "PD-036", "PD-039"],
+      "downstream_phases": ["PH-012", "PH-013", "PH-015", "PH-016"],
+      "notes": "Specify applicable entry/access, acceptance, consent, policy-update, withdrawal and privacy-related flows conditionally, without determining legal requirements. Qualified review DT-031 remains required before implementation and recheck before production; revise explicitly if review changes assumptions."
     }
   ]
 }
