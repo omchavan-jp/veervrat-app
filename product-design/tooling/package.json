@@ -22,7 +22,7 @@
     "tailwindcss": "4.3.3"
   },
   "devDependencies": {
-    "sanitize-html": "2.18.0",
+    "sanitize-html": "2.18.2",
     "@types/node": "22.15.0",
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
