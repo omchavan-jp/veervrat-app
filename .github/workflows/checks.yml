@@ -1,0 +1,51 @@
+name: Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    # Required by the rules on main. Renaming it blocks every merge until those rules change too.
+    name: Checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: product-design/tooling
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          # The validator reads history to check that decision IDs are never reused.
+          fetch-depth: 0
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+
+      - name: Install D2, which draws the diagrams
+        run: |
+          set -euo pipefail
+          D2_VERSION=v0.9.0
+          mkdir -p "$RUNNER_TEMP/d2"
+          curl -fsSL "https://github.com/d2lang/d2/releases/download/$D2_VERSION/d2-$D2_VERSION-linux-amd64.tar.gz" -o "$RUNNER_TEMP/d2.tar.gz"
+          tar -xzf "$RUNNER_TEMP/d2.tar.gz" -C "$RUNNER_TEMP/d2" --strip-components=1
+          echo "$RUNNER_TEMP/d2/bin" >> "$GITHUB_PATH"
+
+      - run: corepack pnpm install --frozen-lockfile
+      - name: Check the product design
+        run: |
+          node --test scripts/governance.test.mjs
+          corepack pnpm validate
+      - name: Build the product design site
+        run: corepack pnpm build --webpack
