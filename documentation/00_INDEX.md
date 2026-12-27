@@ -68,6 +68,8 @@ or `../ops/PROJECT-STATUS.md` instead.
 - **Agent context:** `../AGENTS.md` — hard rules, project layout, session discipline.
 - **Project status:** `../ops/PROJECT-STATUS.md` — decisions register (`D`), open threads (`O`),
   backlog (`B`), working order. **The live status document.**
+- **Azure is shut down:** `../ops/azure-shutdown-2026-12.md` — what was deleted, what remains, where the final
+  backup is, and what to know before bringing anything back.
 - **Azure reality:** `../ops/azure-account-facts.md` — what actually exists, plus the
   deployment traps table.
 - **Live runbook:** `../DEPLOYMENT.md` — how to deploy, migrate, seed, and stand up a new

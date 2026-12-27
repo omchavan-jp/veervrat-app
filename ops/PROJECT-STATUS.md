@@ -8,6 +8,14 @@ root, which meant every infrastructure decision had no history, no diff and no b
 
 ---
 
+## ⚠️ Azure is shut down (since 2026-12-27)
+
+UAT and production are offline while the product is redesigned. Entries below that call either one
+live, or give a monthly spend, describe the time before that. Current state, backups and the way
+back: [the shutdown record](azure-shutdown-2026-12.md).
+
+---
+
 ## ⚠️ Audit, 2026-08-27 — read `ops/audit/README.md`
 
 Five passes over the whole product. The diagnosis is narrow and it holds in every case: **the
