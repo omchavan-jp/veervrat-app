@@ -21,11 +21,11 @@ they are purged. The storage accounts cannot be recovered.
 
 ## What was kept, and why
 
-| Kept                                                                      | Why                                                                                                                         |
-| ------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| Kept                                                                      | Why                                                                                                                          |
+| ------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
 | Container Apps environments, the four stopped apps and their certificates | The public DNS records point at the environments. Deleting them would mean asking Jnana Prabodhini's IT team for new records |
-| Log stores `veervrat-uat-logs` and `veervrat-prod-logs`                    | The environments send logs to them                                                                                          |
-| Cost guard, the `veervrat-monthly` budget and the custom role it uses      | Charges beyond the credit go to the card on the account                                                                     |
+| Log stores `veervrat-uat-logs` and `veervrat-prod-logs`                   | The environments send logs to them                                                                                           |
+| Cost guard, the `veervrat-monthly` budget and the custom role it uses     | Charges beyond the credit go to the card on the account                                                                      |
 
 The apps only hold the web addresses: their images, secrets and identities are gone. These items
 have no fixed monthly charge. Whether the certificates renew while the apps are off is not known.
@@ -34,10 +34,10 @@ have no fixed monthly charge. Whether the certificates renew while the apps are 
 
 Neither backup is in Azure any more.
 
-| Backup                                                                                        | File                                 | SHA-256                                                            | Location                                                                                              |
-| --------------------------------------------------------------------------------------------- | ------------------------------------ | ------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------- |
-| Encrypted dumps of both databases, taken after the apps went offline and test-restored        | `veervrat-final-backup-2026-12.zip` | `6b07ad89413f71acf92d32cc76b6b7e9b77af083ee0eb6b559acb6badfc1befa` | Google Drive of the shared Veervrat account, folder "Azure final backup 2026-12"; maintainer's computer |
-| All 19 uploaded files: 17 images and two content-editor wording files (English and Marathi)   | `veervrat-uploads-2026-12.zip`      | `1f1f9700224f5e762d8123ebe5a326085783d22f60c02dffba74abbf5cbc45e8` | Maintainer's computer. Check the same Drive folder for a second copy                                   |
+| Backup                                                                                      | File                                | SHA-256                                                            | Location                                                                                                |
+| ------------------------------------------------------------------------------------------- | ----------------------------------- | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- |
+| Encrypted dumps of both databases, taken after the apps went offline and test-restored      | `veervrat-final-backup-2026-12.zip` | `6b07ad89413f71acf92d32cc76b6b7e9b77af083ee0eb6b559acb6badfc1befa` | Google Drive of the shared Veervrat account, folder "Azure final backup 2026-12"; maintainer's computer |
+| All 19 uploaded files: 17 images and two content-editor wording files (English and Marathi) | `veervrat-uploads-2026-12.zip`      | `1f1f9700224f5e762d8123ebe5a326085783d22f60c02dffba74abbf5cbc45e8` | Maintainer's computer. Check the same Drive folder for a second copy                                    |
 
 Each environment's dump has its own encryption key. Both keys are in the Veervrat Bitwarden account
 and neither is in the zip. Restore steps are in
