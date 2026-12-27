@@ -12,8 +12,8 @@ gates from mechanisms actually implemented and verified.
 
 ## ⚠️ Azure is shut down (since 2026-12-27)
 
-UAT and production are offline and their databases, Redis instances, scheduled jobs and the image
-registry no longer exist. The procedures below describe the environments as they were built. Read
+UAT and production are offline. Their databases, Redis instances, jobs, secrets, storage, image
+registry, deployment identities and Terraform state no longer exist. The procedures below describe the environments as they were built. Read
 [the shutdown record](ops/azure-shutdown-2026-12.md) before running Terraform, enabling CD or
 restoring data.
 

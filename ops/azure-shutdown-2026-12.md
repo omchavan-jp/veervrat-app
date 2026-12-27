@@ -1,56 +1,61 @@
 # Azure shutdown, December 2026
 
-UAT and production were shut down on 2026-12-26 and 2026-12-27. The app was paused for a redesign
-and the environments were using up the nonprofit credit. The project owner approved the deletion.
-It was carried out with [`scripts/shutdown-azure.sh`](../scripts/shutdown-azure.sh), and the result
-was then checked against Azure.
+UAT and production were shut down on 2026-12-26 and 2026-12-27, because the app was paused for a
+redesign and the environments were using up the nonprofit credit. The rest of the old setup was
+then cleared on 2026-12-27 for a fresh start. The project owner approved each deletion, and the
+results were checked against Azure.
+
+The old environments cannot be restarted. A future deployment is a new build.
 
 ## What was deleted
 
-In both environments: the Postgres server, the Redis instance, and the nightly backup and
-expired-data clean-up jobs. In the shared group: the image registry `veervratacr` with every image.
+- **Shutdown**, with [`scripts/shutdown-azure.sh`](../scripts/shutdown-azure.sh): in both
+  environments the Postgres server, the Redis instance and the nightly backup and expired-data
+  clean-up jobs, and the shared image registry `veervratacr` with every image.
+- **Clear-out**, by name from an approved list of 28: the manual jobs, database alerts and their
+  action groups, app identities, the three GitHub deployment identities, both Key Vaults, the upload
+  and backup storage accounts, and the Terraform state storage `veervrattfstate`.
+
+The Key Vaults can be recovered until 2027-03-27, and their names stay reserved until then unless
+they are purged. The storage accounts cannot be recovered.
 
 ## What was kept, and why
 
-| Kept                                                               | Why                                                                                                              |
-| ------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------- |
-| Resource groups `veervrat-uat`, `veervrat-prod`, `veervrat-shared` | They hold everything below                                                                                       |
-| Container Apps environments and stopped apps                       | The public DNS records point at them. Deleting them would mean asking Jnana Prabodhini's IT team for new records |
-| Key Vaults                                                         | App secrets and the backup encryption keys                                                                       |
-| Upload storage                                                     | 18 images on UAT and 1 on production. **They are in no backup**; Azure holds the only copy                       |
-| Backup storage                                                     | The final dumps and earlier nightly dumps                                                                        |
-| Terraform state, deployment identities, cost guard                 | Needed to rebuild                                                                                                |
+| Kept                                                                      | Why                                                                                                                         |
+| ------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| Container Apps environments, the four stopped apps and their certificates | The public DNS records point at the environments. Deleting them would mean asking Jnana Prabodhini's IT team for new records |
+| Log stores `veervrat-uat-logs` and `veervrat-prod-logs`                    | The environments send logs to them                                                                                          |
+| Cost guard, the `veervrat-monthly` budget and the custom role it uses      | Charges beyond the credit go to the card on the account                                                                     |
 
-By November 2026 figures, what remains costs about ₹15 a month, down from about ₹9,250.
+The apps only hold the web addresses: their images, secrets and identities are gone. These items
+have no fixed monthly charge. Whether the certificates renew while the apps are off is not known.
 
-## Where the final backup is
+## Where the backups are
 
-Encrypted dumps of both databases, taken after the apps went offline and test-restored:
+Neither backup is in Azure any more.
 
-- the Google Drive of the shared Veervrat account, in the folder "Azure final backup 2026-12", as
-  `veervrat-final-backup-2026-12.zip`
-- each environment's Azure backup storage account
-- the maintainer's computer
+| Backup                                                                                        | File                                 | SHA-256                                                            | Location                                                                                              |
+| --------------------------------------------------------------------------------------------- | ------------------------------------ | ------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------- |
+| Encrypted dumps of both databases, taken after the apps went offline and test-restored        | `veervrat-final-backup-2026-12.zip` | `6b07ad89413f71acf92d32cc76b6b7e9b77af083ee0eb6b559acb6badfc1befa` | Google Drive of the shared Veervrat account, folder "Azure final backup 2026-12"; maintainer's computer |
+| All 19 uploaded files: 17 images and two content-editor wording files (English and Marathi)   | `veervrat-uploads-2026-12.zip`      | `1f1f9700224f5e762d8123ebe5a326085783d22f60c02dffba74abbf5cbc45e8` | Maintainer's computer. Check the same Drive folder for a second copy                                   |
 
-SHA-256 of the zip: `6b07ad89413f71acf92d32cc76b6b7e9b77af083ee0eb6b559acb6badfc1befa`
+Each environment's dump has its own encryption key. Both keys are in the Veervrat Bitwarden account
+and neither is in the zip. Restore steps are in
+[DEPLOYMENT.md](../DEPLOYMENT.md#restoring-from-an-off-site-dump). The uploads zip is **not
+encrypted**. Both hold personal data, so keep every copy private.
 
-Each environment has its own encryption key. Both keys are in the Veervrat Bitwarden account and
-neither is in the zip. Restore steps are in
-[DEPLOYMENT.md](../DEPLOYMENT.md#restoring-from-an-off-site-dump). The dumps contain personal data,
-so keep every copy private.
-
-The built-in content (virtues, weaknesses, sentences and so on) matched the repository's seed data
-in both environments. Only what people created depends on the backup.
+The two wording files change the title, subtitle and back link of the Virtues page on UAT. Those
+edits were never in the repository. The other built-in content (virtues, weaknesses, sentences and
+so on) matched the repository's seed data in both environments.
 
 ## Before bringing anything back
 
-- **Do not run Terraform against UAT or production, or enable the `CD` or `Production release`
-  workflow, unless paid services should be recreated.** Terraform still describes everything that
-  was deleted and would create it again.
-- The registry is defined in `infra/terraform/envs/shared`. It must exist, with images built, before
-  either environment can start.
-- Recreated databases are empty. Restoring a dump into a new Azure server has not been rehearsed;
-  only local restores have.
+- **Do not run the existing Terraform, or enable the `CD` or `Production release` workflow.** The
+  Terraform state and deployment identities are gone, so neither works as it stands, and the code
+  still describes the paid services that were deleted.
+- New Terraform must import the kept items or leave them alone. Replacing a Container Apps
+  environment changes its hostname and breaks the DNS records.
+- Restoring a dump into a new Azure server has not been rehearsed; only local restores have.
 - Agree a purpose, monthly cost, owner and end date first. Postgres and Redis cost the same whether
   or not anyone uses the app.
 - The nonprofit credit ends on 2027-08-14. Charges after that go to the card on the account.

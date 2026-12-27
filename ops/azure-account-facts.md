@@ -9,8 +9,8 @@ identity/grant sections were verified and updated **2026-10-12**; see their link
 This does not re-certify billing, human tenant roles or every service listed in the older snapshot.
 
 > ⚠️ **UAT and production were shut down on 2026-12-26/27.** Sections below that describe running
-> apps, databases, Redis, scheduled jobs or the registry are historical. What exists now, and how to
-> bring it back, is in [the shutdown record](azure-shutdown-2026-12.md).
+> apps, databases, Redis, jobs, Key Vaults, storage, identities, Terraform state or the registry are
+> historical. What exists now, and what to know before building again, is in [the shutdown record](azure-shutdown-2026-12.md).
 
 > Sensitive-ish but not secret: tenant/subscription IDs are identifiers, not credentials. No
 > passwords, keys, or card numbers belong in this file — ever.
