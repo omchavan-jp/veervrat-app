@@ -9,8 +9,9 @@
 #   bash shutdown-azure.sh verify     read-only: confirm what is gone and what remains
 #
 # Run from any folder, signed in with `az login` and `gh auth login`.
-# "delete" refuses to run without a restored backup of both databases, taken after "stop" and in
-# the last 24 hours, so that nothing people saved is missing from it.
+# "delete" refuses to run without a restored backup of both databases taken after "stop", or if
+# either app has been started since, so that nothing people saved is missing from it.
+# If it is interrupted, run it again: it skips what is already gone.
 # Kept on purpose: Container Apps environments and apps (the web addresses point at them), Key
 # Vaults, storage accounts (uploads, dumps, Terraform state) and identities.
 set -Eeuo pipefail
@@ -73,6 +74,23 @@ stop() {
   date -u +%s > "$ARCHIVE/stopped"
   say "Both apps are offline. Now take the final backup."
 }
+
+# Currently stopped is not enough: an app started and stopped again could have saved something
+# after the backup. The log must also show our own stop, or an empty answer would look like a pass.
+not_started_since_stop() {
+  local g="veervrat-$1" stopped="$2" from since log
+  from=$(iso $((stopped - 3600))); since=$(iso "$stopped")
+  log=$(azs monitor activity-log list -g "$g" --start-time "$from" --max-events 1000 \
+    --query "[].[eventTimestamp,operationName.value]" -o tsv)
+  grep -qi 'containerApps/revisions/deactivate' <<< "$log" \
+    || die "the $g activity log does not show the apps being stopped, so it cannot be relied on"
+  if awk -v s="$since" 'substr($1,1,19) > substr(s,1,19)' <<< "$log" \
+      | grep -iE 'containerApps/(revisions/(activate|restart)|write|start)'; then
+    die "an app in $g was changed or started after the backup; run '$0 stop' and '$0 backup' again"
+  fi
+  say "$g: no app started since $since"
+}
+iso() { date -u -r "$1" +%Y-%m-%dT%H:%M:%SZ 2>/dev/null || date -u -d "@$1" +%Y-%m-%dT%H:%M:%SZ; }
 
 backup() {
   docker info >/dev/null 2>&1 || die "Docker is not running; it is needed to test-restore the backups"
@@ -142,7 +160,7 @@ delete() {
     [ -f "$ARCHIVE/$e.verified" ] || die "no verified backup of $e; run '$0 backup' first"
     read -r at file _ < "$ARCHIVE/$e.verified"
     age=$(( $(date -u +%s) - at ))
-    [ "$age" -lt 86400 ] || die "the verified $e backup is over 24 hours old; run '$0 backup' again"
+    [ "$age" -lt 604800 ] || die "the verified $e backup is over 7 days old; run '$0 backup' again"
     [ "$at" -gt "$stopped" ] || die "the $e backup was taken before the apps stopped; run '$0 backup' again"
     [ -s "$ARCHIVE/$file" ] || die "the verified $e backup file is missing"
     say "$e backup: $(cat "$ARCHIVE/$e.verified")"
@@ -153,6 +171,7 @@ delete() {
       revs=$(azs containerapp revision list -n "veervrat-$e-$a" -g "veervrat-$e" --query "[?properties.active].name" -o tsv)
       [ -z "$revs" ] || die "veervrat-$e-$a is running again; run '$0 stop' and '$0 backup' again"
     done
+    not_started_since_stop "$e" "$stopped"
   done
   no_deployment_running
 
