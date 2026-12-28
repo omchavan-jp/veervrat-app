@@ -4,6 +4,10 @@ Delivery requirements are defined in [Git and Release Governance](../../document
 This README describes the checked-in workflows, not proof of server-side enforcement. Track
 required checks, approval gates and artifact promotion in [rollout status](../../ops/github-governance-status.md).
 
+⚠️ `cd.yml` and `production-release.yml` were disabled in GitHub on 2026-12-26, when the Azure
+environments were shut down. The files are unchanged. See
+[the shutdown record](../../ops/azure-shutdown-2026-12.md) before enabling either.
+
 `ci.yml` runs on every push to `main` and every PR targeting `main`. It has no
 path filter. On Node 24 it installs the root pnpm workspace, generates Prisma,
 then runs lint, typecheck, API and web unit tests, and the workspace build. It

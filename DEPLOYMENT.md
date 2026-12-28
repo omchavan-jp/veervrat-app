@@ -10,6 +10,15 @@ gates from mechanisms actually implemented and verified.
 
 ---
 
+## ⚠️ Azure is shut down (since 2026-12-27)
+
+UAT and production are offline. Their databases, Redis instances, jobs, secrets, storage, image
+registry, deployment identities and Terraform state no longer exist. The procedures below describe the environments as they were built. Read
+[the shutdown record](ops/azure-shutdown-2026-12.md) before running Terraform, enabling CD or
+restoring data.
+
+---
+
 ## Delivery controls verified (2026-10-12)
 
 Terraform state copies have been verified in dedicated shared/UAT/production containers.
@@ -1101,6 +1110,9 @@ A separate, encrypted nightly dump now exists for that case, and is pulled off A
 `scripts/pull-backups.sh` — **UAT since 2026-08-27, prod since `prod-2026-08-30`**, which is the
 tag that created `veervratprodbackups` and the `veervrat-prod-backup` job. Restoring from one is
 "Restoring from an off-site dump" below.
+
+**Final backups:** see [the shutdown record](ops/azure-shutdown-2026-12.md) for where they are kept.
+The rest of this section describes the nightly copies made while the environments ran.
 
 ⚠️ That copy still lives on **one laptop**, so it does not yet answer "what if we lose the
 account" in a way anyone should rely on — losing the machine loses both environments' copies.

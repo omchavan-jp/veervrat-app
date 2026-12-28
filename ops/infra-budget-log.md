@@ -605,6 +605,26 @@ a call is scheduled or the conversation opens up.
 
 ---
 
+## Actual spend before the shutdown
+
+Read from Azure Cost Management on 2026-12-26, in rupees. It replaces the ~₹5,600 a month estimated
+elsewhere in this log. Both environments were deleted afterwards; see
+[the shutdown record](azure-shutdown-2026-12.md).
+
+| Service | Sep 2026 | Oct 2026 | Nov 2026 |
+|---|---|---|---|
+| Log Analytics (the September incident) | 22,107 | 0 | 0 |
+| Postgres | 4,153 | 4,304 | 4,158 |
+| Redis | 2,339 | 2,428 | 2,331 |
+| Container Apps | 1,526 | 1,721 | 1,638 |
+| Container Registry | 986 | 1,118 | 1,108 |
+| Key Vault and storage | 14 | 16 | 15 |
+
+Setting production to zero minimum replicas saved only its Container Apps cost. Its Postgres and
+Redis billed around the clock regardless.
+
+---
+
 ## Phase 2 build log — actual, vs the estimates above (2026-08-16)
 
 ### What is actually provisioned and what it costs
