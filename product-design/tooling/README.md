@@ -4,7 +4,7 @@
 
 ## Renderer
 
-The Fumadocs app reads the workspace MDX files directly through the documented Fumadocs MDX macro source. It is an isolated build-time renderer; its static export is packaged inside the Veervrat web image outside `apps/web/public`. From this directory, install its local dependencies once and run:
+The Fumadocs app reads the workspace MDX files directly through the documented Fumadocs MDX macro source. It is an isolated build-time renderer that produces a static site. From this directory, install its local dependencies once and run:
 
 ```sh
 pnpm install
@@ -59,7 +59,7 @@ The validator checks phase IDs and statuses, move-history phase references and c
 
 See [DIAGRAMS.md](DIAGRAMS.md) for the diagram styling and review workflow.
 
-When `.d2` files exist, validation renders them if the `d2` CLI is installed. If it is absent, the validator reports a skipped D2 check and can still pass its other checks. Both `pnpm dev` and `pnpm build --webpack` run diagram generation first and require the CLI. The web Dockerfile pins D2 to `v0.9.0`; local generation uses the installed version. On macOS, install it with `brew install d2`; verify with `d2 version`. The official D2 install script also supports previewing its actions with `curl -fsSL https://d2lang.com/install.sh | sh -s -- --dry-run` before installation.
+When `.d2` files exist, validation renders them if the `d2` CLI is installed. If it is absent, the validator reports a skipped D2 check and can still pass its other checks. Both `pnpm dev` and `pnpm build --webpack` run diagram generation first and require the CLI. The automatic checks use D2 `v0.9.0`; local generation uses the installed version. On macOS, install it with `brew install d2`; verify with `d2 version`. The official D2 install script also supports previewing its actions with `curl -fsSL https://d2lang.com/install.sh | sh -s -- --dry-run` before installation.
 
 `pnpm build --webpack` generates the diagram assets and manifest automatically. The
 palette and semantic D2 classes live in `scripts/diagram-theme.mjs`; apply a class
@@ -68,21 +68,6 @@ expanded viewer. The viewer provides zoom/pan and PNG/SVG downloads. Keep
 Devanagari labels short enough to fit the rendered boxes; D2's text measurements
 can differ from browser glyph layout. Use `d2 path/to/diagram.d2 /tmp/diagram.svg`
 for a quick source check.
-
-## UAT deployment
-
-The web Dockerfile builds this renderer as a separate build stage from canonical
-MDX/D2/JSON. Its export is copied to `/app/product-docs-export`, outside the
-web public directory. The web route serves each file after a server-side
-`PRODUCT_DOCS_MODE` gate and an API check for the current `PRODUCT_DOCS_VIEW`
-grant. Production sets `PRODUCT_DOCS_MODE=off` even though its web image contains
-the static bytes. No separate renderer server or Container App is deployed.
-
-For local gateway testing, run `pnpm build --webpack` here, run the normal web
-and API apps, set `PRODUCT_DOCS_MODE=granted` in both app environments, and grant
-`PRODUCT_DOCS_VIEW` through `/admin/users/[id]`. The web route reads the local
-export from `product-design/tooling/out` unless `PRODUCT_DOCS_STATIC_ROOT` is
-set. No separate renderer server is needed.
 
 ## Code boundaries
 

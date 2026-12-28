@@ -1,66 +1,22 @@
-# dependencies
 node_modules/
-.pnp
-.pnp.*
-
-# build outputs
-dist/
 .next/
 out/
+dist/
+coverage/
+*.tsbuildinfo
 product-design/tooling/.cache/
 product-design/tooling/public/diagrams/
-build/
 
-# turbo
-.turbo/
-
-# prisma
-generated/prisma/
-
-# env files
+# Secrets must never enter history: this repository is public.
 .env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
-
-# Credential files that must never enter git history — git history is permanent, so a single
-# careless `git add .` is unrecoverable without rewriting history. Three of these were found
-# loose in the working root on 2026-08-16 and moved to ~/.secrets/veervrat/; this is the
-# second line of defence, not the first.
+.env.*
+!.env.example
 client_secret*.json
 *-credentials.json
 *.pem
 *.p12
 
-# testing
-coverage/
-
-# IDE
+.DS_Store
 .idea/
 .vscode/
-*.swp
-*.swo
-
-# OS
-.DS_Store
-Thumbs.db
-
-# debug
-npm-debug.log*
-pnpm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-
-# misc
-*.pem
-*.tsbuildinfo
-e2e/results/
-playwright-report/
-test-results/
-
-# unlazy gate ledgers — machine-local working state
-.unlazy/
-.unlazy-hook-state.json
-
-.pnpm-store/
+*.log

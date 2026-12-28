@@ -1,51 +1,16 @@
 version: 2
 updates:
   - package-ecosystem: npm
-    directories:
-      - /
-      - /product-design/tooling
+    directory: /product-design/tooling
     schedule:
-      interval: weekly
-      day: monday
-      time: '10:00'
-      timezone: Asia/Kolkata
-    open-pull-requests-limit: 10
-    assignees:
-      - omchavan-jp
-    commit-message:
-      prefix: chore
-      include: scope
+      interval: monthly
     groups:
-      vitest-npm:
-        applies-to: version-updates
-        patterns: ['vitest', '@vitest/*']
-        update-types: [major, minor, patch]
-      formatter-npm:
-        applies-to: version-updates
-        patterns: ['prettier']
-        update-types: [minor, patch]
-      routine-npm:
-        applies-to: version-updates
+      design-docs:
         patterns: ['*']
-        exclude-patterns: ['prettier', 'vitest', '@vitest/*']
-        update-types: [minor, patch]
   - package-ecosystem: github-actions
-    directories:
-      - /
-      - /.github/actions/deploy-environment
+    directory: /
     schedule:
-      interval: weekly
-      day: monday
-      time: '10:00'
-      timezone: Asia/Kolkata
-    open-pull-requests-limit: 10
-    assignees:
-      - omchavan-jp
-    commit-message:
-      prefix: chore
-      include: scope
+      interval: monthly
     groups:
-      routine-actions:
-        applies-to: version-updates
+      actions:
         patterns: ['*']
-        update-types: [minor, patch]

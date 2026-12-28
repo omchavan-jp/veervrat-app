@@ -5,11 +5,12 @@ redesign and the environments were using up the nonprofit credit. The rest of th
 then cleared on 2026-12-27 for a fresh start. The project owner approved each deletion, and the
 results were checked against Azure.
 
-The old environments cannot be restarted. A future deployment is a new build.
+The old environments cannot be restarted. A future deployment is a new build. The old app, its
+Terraform and its workflows are no longer on `main`; the links below open them in its history.
 
 ## What was deleted
 
-- **Shutdown**, with [`scripts/shutdown-azure.sh`](../scripts/shutdown-azure.sh): in both
+- **Shutdown**, with [`scripts/shutdown-azure.sh`](https://github.com/omchavan-jp/veervrat-app/blob/05fc49c9c9805ce0c531a6088cedfe031a0aef24/scripts/shutdown-azure.sh): in both
   environments the Postgres server, the Redis instance and the nightly backup and expired-data
   clean-up jobs, and the shared image registry `veervratacr` with every image.
 - **Clear-out**, by name from an approved list of 28: the manual jobs, database alerts and their
@@ -41,7 +42,7 @@ Neither backup is in Azure any more.
 
 Each environment's dump has its own encryption key. Both keys are in the Veervrat Bitwarden account
 and neither is in the zip. Restore steps are in
-[DEPLOYMENT.md](../DEPLOYMENT.md#restoring-from-an-off-site-dump). The uploads zip is **not
+[DEPLOYMENT.md](https://github.com/omchavan-jp/veervrat-app/blob/05fc49c9c9805ce0c531a6088cedfe031a0aef24/DEPLOYMENT.md#restoring-from-an-off-site-dump). The uploads zip is **not
 encrypted**. Both hold personal data, so keep every copy private.
 
 The two wording files change the title, subtitle and back link of the Virtues page on UAT. Those
